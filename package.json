@@ -1,0 +1,28 @@
+{
+  "name": "@actora/examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Actora SDK / MCP 接入示例与端到端脚本",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "example:chain-read": "tsx examples/sdk-chain-read.ts",
+    "example:create-plan": "tsx examples/sdk-create-plan.ts",
+    "example:chat-byok": "tsx examples/sdk-chat-byok.ts",
+    "e2e:chat": "npm --prefix e2e run chat",
+    "e2e:ui-audit": "npm --prefix e2e run ui-audit"
+  },
+  "dependencies": {
+    "@actora/mcp": "^0.2.1",
+    "@actora/sdk": "^0.24.1",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,24 @@
+# NOTICE
+
+Actora (internal codename: Agentx)
+Copyright (c) 2026 sftgroup
+
+Licensed under the MIT License (see [LICENSE](./LICENSE)).
+
+## Third-party components
+
+This repository carries no third-party source code. Its npm dependencies are
+fetched at install time and keep their own licenses:
+
+- `viem` — MIT
+- `@actora/sdk` — Apache-2.0
+- `@actora/mcp` — Apache-2.0
+- `playwright-core`, `ethers` (used by `e2e/`) — Apache-2.0 / MIT
+
+## Trademarks
+
+"Actora", "Agentx" and associated logos are **not** granted by the MIT license.
+
+## Security disclosures
+
+See [SECURITY.md](./SECURITY.md).
