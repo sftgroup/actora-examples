@@ -7,6 +7,8 @@
   "scripts": {
     "chat": "node scripts/chat.cjs",
     "ui-audit": "node scripts/ui-audit.cjs",
+    "studio:validation": "node scripts/studio-validation.cjs",
+    "console:check": "node scripts/user-agents-console.cjs",
     "subscribe:check": "node onchain/subscribe.cjs",
     "subscribe:run": "node onchain/subscribe.cjs --run"
   },
