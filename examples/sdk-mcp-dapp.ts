@@ -107,7 +107,7 @@ async function assistantQuery(planId: number, userAddress: Address): Promise<str
 // ── 2b. 平台状态卡片（只读，MCP 独有：平台健康 / 租户信息）──────────────
 async function renderPlatformStatus(): Promise<void> {
   const [health, count] = await Promise.all([mcp.gatewayHealth(), mcp.totalAgents()])
-  console.log(`Gateway: ${health.status} · 链上 Agent 总数: ${count.total}`)
+  console.log(`Gateway: ${health.status} · 链上 Agent 总数: ${count.totalAgents}`)
 }
 
 // ═══════════════════════════════════════════════════════════════════════
