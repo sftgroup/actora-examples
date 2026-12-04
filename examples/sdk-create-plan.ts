@@ -46,7 +46,7 @@ const subscription = new SubscriptionManager({
 
 console.log('signer:', account.address)
 
-// ── 写：createPlan（period 必须为 day|week|month|year，v0.8.2 本地签名可用） ──
+// ── 写：createPlan（period 必须为 day|week|month|quarter|year，v0.8.2 本地签名可用） ──
 const { planId, txHash } = await subscription.createPlan({
   agentId: 1,
   price: parseEther('0.001'), // 0.001 BNB / 期

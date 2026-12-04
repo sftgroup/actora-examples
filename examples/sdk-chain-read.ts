@@ -77,7 +77,7 @@ setTimeout(() => {
 // const { planId, txHash } = await subscription.createPlan({
 //   agentId: 1,
 //   price: 10000000000000000n, // wei
-//   period: 'month',           // ⚠ 仅 'day' | 'week' | 'month' | 'year'
+//   period: 'month',           // ⚠ 仅 'day' | 'week' | 'month' | 'quarter' | 'year'
 //   trialDays: 0,
 // })
 // const { subscriptionId, expiresAt } = await subscription.subscribe(planId)

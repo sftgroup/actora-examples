@@ -59,7 +59,7 @@ npm run chat            # 对话链路
 | 步骤 | 仓库 | 产物 | 关键配置 |
 |---|---|---|---|
 | 1. 部署合约 | [`actora-contracts`](https://github.com/sftgroup/actora-contracts) | `IdentityRegistry` / `SubscriptionManager` / `ReputationRegistry` 等地址 | 目标链 RPC、部署私钥、ERC-8004 canonical 单例地址 |
-| 2. 运行网关 | [`actora-gateway`](https://github.com/sftgroup/actora-gateway) | REST + MCP（`/mcp` 52 工具 = platform 43 + tenant 9）+ SSE | `DATABASE_URL`、`RPC_URL_*`、合约地址、`JWT_SECRET` |
+| 2. 运行网关 | [`actora-gateway`](https://github.com/sftgroup/actora-gateway) | REST + MCP（`/mcp` 53 工具 = platform 44 + tenant 9）+ SSE | `DATABASE_URL`、`RPC_URL_*`、合约地址、`JWT_SECRET` |
 | 3. 运行前端 | [`actora-web`](https://github.com/sftgroup/actora-web) | 开发者门户（浏览 / 订阅 / 控制台） | `NEXT_PUBLIC_*`：网关地址、WalletConnect Project ID、链 RPC、合约地址 |
 | 4. 接入 SDK / MCP | [`actora-sdk`](https://github.com/sftgroup/actora-sdk) · [`actora-mcp`](https://github.com/sftgroup/actora-mcp) | 你自己的 Agent 客户端或 DApp | 同上，建议全部走环境变量 |
 | 5. 冒烟验证 | 本仓 | 第一个 Agent 上架 + 一次订阅 | 用 `examples/sdk-chain-read.ts` 与 `e2e/ui-audit` 对照 |
