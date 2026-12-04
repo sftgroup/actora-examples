@@ -12,6 +12,7 @@
 | [`examples/sdk-create-plan.ts`](./examples/sdk-create-plan.ts) | 写：创建订阅套餐（真实交易） | `PRIVATE_KEY` + BNB gas |
 | [`examples/sdk-chat-byok.ts`](./examples/sdk-chat-byok.ts) | 对话：BYOK 方式调用网关 SSE | 模型 API Key |
 | [`examples/sdk-mcp-dapp.ts`](./examples/sdk-mcp-dapp.ts) | DApp 双通道：SDK 直连链 + MCP 经网关 | 浏览器钱包 |
+| [`examples/sdk-own-market.ts`](./examples/sdk-own-market.ts) | 自建市场最小示例：读市场目录 + 上架信息，可选 SDK 订阅 | 只读无需；订阅需 `PRIVATE_KEY` |
 | [`e2e/`](./e2e) | C 端 UI 回归、链上订阅、Session Key 全链路 | 完整栈 + 测试钱包 |
 
 `examples/env.d.ts` 只是浏览器示例的类型补丁（声明 EIP-1193 的 `window.ethereum`），不参与运行时。
@@ -25,6 +26,7 @@ npm run typecheck
 npm run example:chain-read      # 只读，不需要私钥
 PRIVATE_KEY=0x... npm run example:create-plan   # 会发真实交易，请在测试网/小额下使用
 npm run example:chat-byok       # 需要模型 API Key
+GATEWAY_URL=http://localhost:3000 npm run example:own-market   # 自建市场只读目录（无需私钥）
 ```
 
 `examples/sdk-mcp-dapp.ts` 是浏览器 DApp 场景，需要 `window.ethereum`，请自行打包到页面里运行，不要用 Node 直接跑。
@@ -34,9 +36,12 @@ npm run example:chat-byok       # 需要模型 API Key
 | 变量 | 用途 | 示例 |
 |---|---|---|
 | `PRIVATE_KEY` | 创建套餐 / 订阅时签名（仅本地） | `0xabc...` |
-| `GATEWAY_URL` | 网关地址，AI 对话与 MCP 入口 | `https://actora.codes` |
+| `GATEWAY_URL` | 网关地址，AI 对话与 MCP 入口；自建市场示例默认 `http://localhost:3000` | `https://actora.codes` |
 | `RPC_URL` | 读链 RPC（默认 BSC 公共节点） | `https://bsc-rpc.publicnode.com` |
 | `LLM_API_KEY` | BYOK 对话示例的模型 Key | `sk-...` |
+| `CHAIN` / `CHAIN_ID` | 自建市场示例的网关链 key 与 chainId | `bsc` / `56` |
+| `SUBSCRIPTION_MANAGER` | 自建市场的 SubscriptionManager 地址（订阅分支） | `0x...` |
+| `PLAN_ID` | 自建市场示例要订阅的 planId | `1` |
 
 公开链地址（BSC 56）：`IdentityRegistry 0xeF96D883e1082E3e102d925c8190A13EEC1ffF33`、`SubscriptionManager 0x6f18Aa693e5062Ef98bBA5A865F225f2e652DF6b`。自建平台时换成你自己部署的地址。
 

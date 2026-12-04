@@ -9,6 +9,7 @@
     "example:chain-read": "tsx examples/sdk-chain-read.ts",
     "example:create-plan": "tsx examples/sdk-create-plan.ts",
     "example:chat-byok": "tsx examples/sdk-chat-byok.ts",
+    "example:own-market": "tsx examples/sdk-own-market.ts",
     "e2e:chat": "npm --prefix e2e run chat",
     "e2e:ui-audit": "npm --prefix e2e run ui-audit"
   },
